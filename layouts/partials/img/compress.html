@@ -10,8 +10,8 @@
 {{ $max_file_size := 200000 }}
 
 <!-- We want the image to have maximally 1500 width and 900 height. -->
-{{ $max_width  := 1500 }}
-{{ $max_height :=  900 }}
+{{ $max_width  := .Width | default 1500 }}
+{{ $max_height := .Height | default 900 }}
 {{ $format := .Format | default "webp" }}
 
 <!-- PROGRAM -->
