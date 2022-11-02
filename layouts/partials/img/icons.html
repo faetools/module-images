@@ -1,0 +1,48 @@
+<!--
+	This partial return all available icons.
+-->
+
+{{ $icons := slice }}
+
+{{ $home := .Site.Home }}
+
+<!-- Range through all valid extensions. -->
+{{ range $ext := slice ".ico" ".jpg" ".jpeg" ".png" }}
+
+	<!-- Range through all valid names. -->
+	{{ range $name := slice "icon" "favicon" }}
+
+		<!-- See if we can get the image. -->
+		{{ $path := print $name $ext }}
+
+		{{ with $icon := partial "img/get" (dict "Page" $home "Search" $path "IgnoreErrors" true) }}
+
+			<!-- Add to slice. -->
+			{{ $icons = $icons | append $icon }}
+
+			<!--
+				Range through all possible dimensions.
+				Wordpress generates at least "32x32", "180x180" and "192x192".
+				Apple needs "152x152", "180x180" and "167x167" (https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html).
+
+				For Chromium, you must provide at least a 192x192 pixel icon, and a 512x512 pixel icon. If only those two icon sizes are provided, Chrome will automatically scale the icons to fit the device.
+				Source: https://web.dev/add-manifest/
+			-->
+			{{ range $dim := slice "32x32" "57x57" "60x60" "72x72" "76x76" "114x114" "120x120" "144x144" "152x152" "167x167" "180x180" "192x192" "270x270" "512x512" }}
+
+				{{ $dimSplit := split $dim "x" }}
+				{{ $h := index $dimSplit 0 }}
+				{{ $w := index $dimSplit 1 }}
+
+				{{ $small := partial "img/get" (dict "Page" $.Page "Search" $path "Width" $w "Height" $h)}}
+
+				{{ $small = $small | resources.Copy (print $name "_" $dim $ext) }}
+
+				{{ $icons = $icons | append $small }}
+
+			{{ end }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ return $icons }}

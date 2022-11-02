@@ -1,0 +1,58 @@
+<!---
+	This partial returns an image, given certain search terms.
+	It also allows for resizing it to given dimensions.
+--->
+
+{{ $name := .Search }}
+
+<!-- Get a better search term by adding extensions in a particular order. -->
+{{ $exts := findRE `\.[^.]*$` .Search }}
+{{ with $exts }}
+    <!-- A type is already defined, remove it from the name. -->
+    {{ $name = replace $name (index $exts 0) "" }}
+{{ else }}
+    <!-- Look for all kinds of image types. -->
+    {{ $exts = slice ".svg" ".webp" ".png" ".jpeg" ".jpg" }}
+{{ end }}
+
+<!-- Initialize variable. -->
+{{- $original := .Page.Resources.GetMatch (print $name (index $exts 0)) -}}
+
+<!-- Go through all extensions, trying to find it. -->
+{{ range $ext := $exts }}{{ if not $original }}
+    {{- $original = $.Page.Resources.GetMatch (print $name $ext) -}}
+{{ end }}{{ end }}
+
+{{ $images := slice }}
+
+{{ if not $original }}
+    {{ if not (in (slice "logo" "cover" "thumbnail" "featured") .Search) }}
+        {{ warnf "I did not find the image '%s', please put it in the bundle %s." .Search .Page }}
+    {{ end }}
+{{ else if ne "svg" $original.MediaType.SubType }}
+	<!-- Resize if different dimensions are required. --->
+	<!-- TODO prevent from enlarging --->
+	<!-- TODO do resizing during compression --->
+    {{/*  {{ with $.Width }}
+        {{ with $.Height }}
+            {{ $image = $image.Fill (printf "%vx%v Center" $.Width $.Height) }}
+        {{ else }}
+            {{ $image = $image.Resize (printf "%vx" $.Width) }}
+        {{ end }}
+    {{ else }}
+        {{ with $.Height }}
+            {{ $image = $image.Resize (printf "x%v" $.Height) }}
+        {{ end }}
+    {{ end }}  */}}
+
+	{{/* TODO add "avif" once supported */}}
+	{{ $types := slice $original.MediaType.SubType "webp" | uniq }}
+
+	{{ range $types }}
+		{{ $images = $images | append (partial "img/compress" (dict "Image" $original "Format" .)) }}
+	{{ end }}
+{{ else }}
+	{{ $images = slice $original }}
+{{ end }}
+
+{{ return $images }}

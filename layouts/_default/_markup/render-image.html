@@ -1,0 +1,22 @@
+{{ $imgs := partial "img/get" (dict "Search" .Destination "Page" .Page.Page) }}
+
+<picture>
+	{{ $img := index $imgs 0 }}
+
+	{{/* Suggest other sources that may be more efficient. */}}
+	{{ range $i, $src := $imgs }}{{ if ne $i 0 }}
+  		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
+	{{ end }}{{ end }}
+
+	<img
+		src="{{ $img.RelPermalink | safeURL }}"
+		{{ with .Title}} title="{{ . }}"{{ end }}
+		{{ with .Text }} alt="{{ . }}"{{ end }}
+		loading="lazy"
+		decoding="async"
+		{{ if ne "svg" $img.MediaType.SubType }}
+			width="{{ $img.Width }}"
+			height="{{ $img.Height }}"
+		{{ end }}
+	>
+</picture>

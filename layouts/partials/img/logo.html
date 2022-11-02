@@ -1,0 +1,11 @@
+<!---
+	This partial returns the website logo.
+--->
+
+{{ $logo := partial "img/get" (dict "Search" "logo" "Page" .Site.Home "Height" 20) }}
+
+{{ if and (not $logo) (not .Page.Draft ) .Page.File }}
+    {{ warnf "Please put 'logo.svg' or 'logo.jpeg' in 'content'." }}
+{{ end }}
+
+{{ return $logo }}

@@ -1,0 +1,25 @@
+<!---
+	This partial returns the featured image of a page.
+--->
+
+<!-- Get the image. -->
+{{ $img := partial "img/get" (dict "Search" "featured" "Page" . "IgnoreErrors" true)  }}
+
+
+{{ $images := dict }}
+{{ with $img }}
+	{{ if eq .MediaType.SubType "svg" }}
+		{{- $images = dict "default" $img "facebook" $img "twitter" $img }}
+	{{ else }}
+		{{- $facebook := $img.Fill "1200x630 Center" | default $img | partial "img/compress" -}}
+		{{- $twitter := $img.Fill "1024x512 Center" | default $img | partial "img/compress" -}}
+		{{- $images = dict "default" $img "facebook" $facebook "twitter" $twitter }}
+	{{ end }}
+{{ else}}
+    {{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+        {{ errorf "%s is missing a featured image." $.Page }}
+    {{ end }}
+{{ end }}
+
+
+{{- return $images -}}
