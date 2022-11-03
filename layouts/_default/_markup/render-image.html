@@ -8,6 +8,7 @@
   		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
 	{{ end }}{{ end }}
 
+	{{/* TODO write custom css instead of using class from another module */}}
 	<img
 		src="{{ $img.RelPermalink | safeURL }}"
 		{{ with .Title}} title="{{ . }}"{{ end }}
