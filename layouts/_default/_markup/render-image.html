@@ -8,11 +8,14 @@
   		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
 	{{ end }}{{ end }}
 
+	{{/* Generate alt text out of the file name. */}}
+	{{ $alt := .Text | default (.Destination | replaceRE `\.[^\.]+$` "" | humanize) }}
+
 	{{/* TODO write custom css instead of using class from another module */}}
 	<img
 		src="{{ $img.RelPermalink | safeURL }}"
 		{{ with .Title}} title="{{ . }}"{{ end }}
-		{{ with .Text }} alt="{{ . }}"{{ end }}
+		{{ with $alt }} alt="{{ . }}"{{ end }}
 		class="center"
 		loading="lazy"
 		decoding="async"
