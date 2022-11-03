@@ -12,6 +12,7 @@
 		src="{{ $img.RelPermalink | safeURL }}"
 		{{ with .Title}} title="{{ . }}"{{ end }}
 		{{ with .Text }} alt="{{ . }}"{{ end }}
+		class="center"
 		loading="lazy"
 		decoding="async"
 		{{ if ne "svg" $img.MediaType.SubType }}

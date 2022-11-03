@@ -10,8 +10,13 @@
 {{ $max_file_size := 200000 }}
 
 <!-- We want the image to have maximally 1500 width and 900 height. -->
-{{ $max_width  := .Width | default 1500 }}
-{{ $max_height := .Height | default 900 }}
+{{/*
+	TODO
+	- custom settings via config
+	- custom setting for location e.g. in an article vs. featured image
+*/}}
+{{ $max_width  := .Width | default 700 }}<!-- Instead of 1500 just because we don't want it that big. -->
+{{ $max_height := .Height | default 500 }}<!-- Instead of 900 just because we don't want it that big. -->
 {{ $format := .Format | default "webp" }}
 
 <!-- PROGRAM -->
