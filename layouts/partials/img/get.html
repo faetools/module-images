@@ -29,7 +29,7 @@
     {{ if not (in (slice "logo" "cover" "thumbnail" "featured") .Search) }}
         {{ warnf "I did not find the image '%s', please put it in the bundle %s." .Search .Page }}
     {{ end }}
-{{ else if ne "svg" $original.MediaType.SubType }}
+{{ else if not (in (slice "svg" "webp") $original.MediaType.SubType)  }}
 	{{/* TODO add "avif" once supported */}}
 	{{ $types := slice $original.MediaType.SubType "webp" | uniq }}
 
