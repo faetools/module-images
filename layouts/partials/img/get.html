@@ -26,9 +26,9 @@
 {{ $images := slice }}
 
 {{ if not $original }}
-    {{ if not (in (slice "logo" "cover" "thumbnail" "featured") .Search) }}
+    {{ if not (in (slice "logo" "cover" "thumbnail" "featured") .Search) }}{{ if not $.IgnoreErrors }}
         {{ warnf "I did not find the image '%s', please put it in the bundle %s." .Search .Page }}
-    {{ end }}
+    {{ end }}{{ end }}
 {{ else if not (in (slice "svg" "webp") $original.MediaType.SubType)  }}
 	{{/* TODO add "avif" once supported */}}
 	{{ $types := slice $original.MediaType.SubType "webp" | uniq }}
