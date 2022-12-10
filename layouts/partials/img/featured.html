@@ -2,24 +2,66 @@
 	This partial returns the featured image of a page.
 --->
 
-<!-- Get the image. -->
-{{ $img := partial "img/get" (dict "Search" "featured" "Page" . "IgnoreErrors" true)  }}
-
-
-{{ $images := dict }}
-{{ with $img }}
-	{{ if eq .MediaType.SubType "svg" }}
-		{{- $images = dict "default" $img "facebook" $img "twitter" $img }}
-	{{ else }}
-		{{- $facebook := $img.Fill "1200x630 Center" | default $img | partial "img/compress" -}}
-		{{- $twitter := $img.Fill "1024x512 Center" | default $img | partial "img/compress" -}}
-		{{- $images = dict "default" $img "facebook" $facebook "twitter" $twitter }}
-	{{ end }}
-{{ else}}
-    {{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
-        {{ errorf "%s is missing a featured image." $.Page }}
-    {{ end }}
+<!--
+	Collect all featured media.
+-->
+{{ $media := slice }}
+{{ with .Params.featuredMedia }}
+	{{ $media = $media | append . }}
+{{ end }}
+{{ with .Params.featured }}
+	{{ $media = $media | append . }}
 {{ end }}
 
+{{ $imgPath := "" }}
+{{ $imgName := "" }}
+{{ range $media }}{{ if not $imgName }}
+	{{ $url := urls.Parse . }}
+	{{ $ext := path.Ext $url.Path }}
+	{{ if in (partial "img/exts") $ext }}
+		{{ $imgPath = . }}
+		{{ $imgName = path.Base $url.Path }}
+	{{ end }}
+{{ end }}{{ end }}
 
-{{- return $images -}}
+{{ $images := dict }}
+
+{{ if $imgPath }}
+	<!-- Get the images. -->
+	{{ $imgs := partial "img/get" (dict "Path" $imgPath "Page" . "SkipCompression" true)  }}
+
+	{{ with $imgs }}{{ with index . 0 }}
+		{{ if eq .MediaType.SubType "svg" }}
+			{{- $images = dict "default" . "facebook" . "twitter" . }}
+		{{ else }}
+			{{ $default := partial "img/compress" (dict
+				"Image" .
+				"Format" .MediaType.SubType
+				"Name" (print $.RelPermalink $imgName)
+			) }}
+			{{ $facebook := partial "img/compress" (dict
+				"Image" (.Fill "1200x630 Center")
+				"Format" .MediaType.SubType
+				"Name" (print $.RelPermalink "fb-" $imgName)
+			) }}
+			{{ $twitter  := partial "img/compress" (dict
+				"Image" (.Fill "1024x512 Center")
+				"Format" .MediaType.SubType
+				"Name" (print $.RelPermalink "tw-" $imgName)
+			) }}
+			{{ $images = dict
+				"default" $default
+				"facebook" $facebook
+				"twitter" $twitter
+			}}
+		{{ end }}
+	{{ end }}{{ else}}
+		{{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+			{{ errorf "%s is missing a featured image." $.Page }}
+		{{ end }}
+	{{ end }}
+{{ else if and site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+	{{ warnf "%s is missing a featured image." .Page }}
+{{ end }}
+
+{{ return $images }}

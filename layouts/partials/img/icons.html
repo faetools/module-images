@@ -15,7 +15,11 @@
 		<!-- See if we can get the image. -->
 		{{ $path := print $name $ext }}
 
-		{{ with $icon := partial "img/get" (dict "Page" $home "Search" $path "IgnoreErrors" true) }}
+		{{ with $icon := partial "img/get" (dict
+			"Page" $home
+			"Path" $path
+			"IgnoreErrors" true
+			) }}
 
 			<!-- Add to slice. -->
 			{{ $icons = $icons | append $icon }}
@@ -34,7 +38,12 @@
 				{{ $h := index $dimSplit 0 }}
 				{{ $w := index $dimSplit 1 }}
 
-				{{ $small := partial "img/get" (dict "Page" $.Page "Search" $path "Width" $w "Height" $h)}}
+				{{ $small := partial "img/get" (dict
+					"Page" $.Page
+					"Path" $path
+					"Width" $w
+					"Height" $h
+					) }}
 
 				{{ $small = $small | resources.Copy (print $name "_" $dim $ext) }}
 

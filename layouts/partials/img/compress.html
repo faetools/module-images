@@ -41,7 +41,7 @@
 {{ $upper_q := 100 }}
 
 <!-- We increase our lower bound or increase our upper bound until they are the same. -->
-{{ $image := $original }}
+{{ $img := $original }}
 {{ range $i := seq 0 8 }}
     {{ if ne $lower_q $upper_q }} <!-- If they are equal, we are done. -->
 
@@ -49,7 +49,7 @@
         {{ $quality := 100 }}
         {{ if ne $i 0 }}
             <!-- Test the quality value in the middle between our bounds. -->
-            {{ $quality = add $lower_q (div (sub $upper_q $lower_q) 2 ) }} <!-- lower + (upper-lower)/2 -->
+            {{ $quality = add $lower_q (div (sub $upper_q $lower_q) 2 ) }} <!-- lower + (upper - lower)/2 -->
 
             <!--
                 Make sure we stay within the bounds and test a new quality value.
@@ -78,7 +78,7 @@
 
         <!-- Define new upper and lower bounds, save the image if the file size is not too large. -->
         {{ if le $sizeInBytes $max_file_size }}
-            {{ $image   = $new_image }}
+            {{ $img     = $new_image }}
             {{ $lower_q = $quality }}
         {{ else }}
             {{ $upper_q = sub $quality 1 }}
@@ -86,4 +86,9 @@
     {{ end }}
 {{ end }}
 
-{{ return $image }}
+<!-- Rename the image. -->
+{{ if and $img .Name }}
+	{{ $img = $img | resources.Copy .Name }}
+{{ end }}
+
+{{ return $img }}

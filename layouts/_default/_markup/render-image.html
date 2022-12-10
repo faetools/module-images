@@ -1,4 +1,4 @@
-{{ $imgs := partial "img/get" (dict "Search" .Destination "Page" .Page.Page) }}
+{{ $imgs := partial "img/get" (dict "Path" .Destination "Page" .Page.Page) }}
 
 <picture>
 	{{ $img := index $imgs 0 }}
