@@ -10,6 +10,7 @@
 {{ $featured := partialCached "img/featured" . . -}}
 {{ with $featured }}{{ with .facebook }}
 	<meta property="og:image" content="{{ .Permalink }}">
+	<meta property="og:image:alt" content="{{ $featured.alt }}">
 {{ end }}{{ end }}
 
 <header>

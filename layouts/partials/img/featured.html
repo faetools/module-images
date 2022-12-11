@@ -24,36 +24,39 @@
 	{{ end }}
 {{ end }}{{ end }}
 
-{{ $images := dict }}
+{{ $images := newScratch }}
 
 {{ if $imgPath }}
 	<!-- Get the images. -->
 	{{ $imgs := partial "img/get" (dict "Path" $imgPath "Page" . "SkipCompression" true)  }}
 
 	{{ with $imgs }}{{ with index . 0 }}
+		{{ $images.Set "alt" (
+			$imgName |
+			strings.TrimSuffix (path.Ext $imgName) |
+			humanize
+		)}}
+
 		{{ if eq .MediaType.SubType "svg" }}
-			{{- $images = dict "default" . "facebook" . "twitter" . }}
+			{{ $images.Set "default" . }}
+			{{ $images.Set "facebook" . }}
+			{{ $images.Set "twitter" . }}
 		{{ else }}
-			{{ $default := partial "img/compress" (dict
+			{{ $images.Set "default" (partial "img/compress" (dict
 				"Image" .
 				"Format" .MediaType.SubType
 				"Name" (print $.RelPermalink $imgName)
-			) }}
-			{{ $facebook := partial "img/compress" (dict
+			)) }}
+			{{ $images.Set "facebook" (partial "img/compress" (dict
 				"Image" (.Fill "1200x630 Center")
 				"Format" .MediaType.SubType
 				"Name" (print $.RelPermalink "fb-" $imgName)
-			) }}
-			{{ $twitter  := partial "img/compress" (dict
+			)) }}
+			{{ $images.Set "twitter" (partial "img/compress" (dict
 				"Image" (.Fill "1024x512 Center")
 				"Format" .MediaType.SubType
 				"Name" (print $.RelPermalink "tw-" $imgName)
-			) }}
-			{{ $images = dict
-				"default" $default
-				"facebook" $facebook
-				"twitter" $twitter
-			}}
+			)) }}
 		{{ end }}
 	{{ end }}{{ else}}
 		{{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
@@ -64,4 +67,4 @@
 	{{ warnf "%s is missing a featured image." .Page }}
 {{ end }}
 
-{{ return $images }}
+{{ return $images.Values }}

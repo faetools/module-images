@@ -8,7 +8,7 @@
   		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
 	{{ end }}{{ end }}
 
-	{{/* Generate alt text out of the file name. */}}
+	{{/* Generate alt text out of the file name. TODO partial "img/alt" */}}
 	{{ $alt := .Text | default (.Destination | replaceRE `\.[^\.]+$` "" | humanize) }}
 
 	{{/* TODO write custom css instead of using class from another module */}}
