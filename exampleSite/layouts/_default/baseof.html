@@ -13,6 +13,14 @@
 	<meta property="og:image:alt" content="{{ $featured.alt }}">
 {{ end }}{{ end }}
 
+{{ with partialCached "img/logo" .  }}
+	<meta property="logo" content="{{ (index .formats 0).RelPermalink }}">
+	<meta property="logo:alt" content="{{ .alt }}">
+{{ else }}
+	{{ errorf "No logo found!" }}
+{{ end }}
+
+
 <header>
   {{ if not (gt (len .Site.Menus) 1) }}
     <a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>

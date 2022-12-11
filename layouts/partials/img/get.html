@@ -28,10 +28,17 @@
 		{{ $types := slice $img.MediaType.SubType "webp" | uniq }}
 
 		{{ range $types }}
+			{{ $name := $.Name }}
+			{{ if $name }}
+				{{ $name = $name | strings.TrimSuffix (path.Ext $name) }}
+				{{ $name = printf "%s.%s" $name . }}
+			{{ end }}
+
 			{{ $imgs = $imgs | append (
 				partial "img/compress" (dict
 					"Image" $img
 					"Format" .
+					"Name" $name
 					"Width" $.Width
 					"Height" $.Height)
 				) }}

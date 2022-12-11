@@ -1,11 +1,29 @@
 <!---
-	This partial returns the website logo.
+	This partial returns the website logos.
 --->
 
-{{ $logos := partial "img/get" (dict "Path" "logo" "Page" .Site.Home "Height" 20) }}
-
-{{ if and (not $logos) (not .Page.Draft ) .Page.File }}
-    {{ warnf "Please put 'logo.svg' or 'logo.jpeg' in 'content'." }}
+{{ $media := slice }}
+{{ with site.Params.logo }}
+	{{ $media = $media | append . }}
 {{ end }}
+
+{{ $logos := slice }}
+
+{{ with $media }}{{ range . }}
+	{{ $name := . | strings.TrimSuffix (path.Ext .) }}
+
+	{{ with partial "img/get" (dict
+		"Path" .
+		"Name" $name
+		"Page" $.Site.Home
+		) }}
+
+		{{ $logos = $logos | append (dict
+			"formats" .
+			"alt" ($name | humanize)) }}
+	{{ else }}
+		{{ errorf "Please put '%s' or the 'content' folder." . }}
+	{{ end }}
+{{ end }}{{ end }}
 
 {{ return $logos }}

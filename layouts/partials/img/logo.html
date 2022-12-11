@@ -1,0 +1,11 @@
+<!---
+	This partial returns the first defined website logo.
+--->
+
+{{ $logo := dict }}
+
+{{ with partialCached "img/logos" . }}
+	{{ $logo = index . 0 }}
+{{ end }}
+
+{{ return $logo }}
