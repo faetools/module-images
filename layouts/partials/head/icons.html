@@ -4,11 +4,11 @@
 {{ with partialCached "img/icons" site site }}
 	{{ range . }}
 		{{ $dim := print .Height "x" .Width }}
-		<link rel="icon" type="{{ print .MediaType }}" href="{{ .Permalink }}" sizes="{{ $dim }}"/>
-		<link rel="apple-touch-icon" href="{{ .Permalink }}" sizes="{{ $dim }}"/>
+		<link rel="icon" type="{{ print .MediaType }}" href="{{ .RelPermalink }}" sizes="{{ $dim }}"/>
+		<link rel="apple-touch-icon" href="{{ .RelPermalink }}" sizes="{{ $dim }}"/>
 
 		{{ if eq $dim "270x270" }}
-			<meta name="msapplication-TileImage" content="{{ .Permalink }}">
+			<meta name="msapplication-TileImage" content="{{ .RelPermalink }}">
 		{{ end }}
 	{{ end }}
 {{ end }}
