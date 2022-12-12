@@ -4,25 +4,16 @@
 
 {{ $icons := slice }}
 
-{{ $home := .Site.Home }}
+{{ with partial "img/logo" (dict "SkipCompression" true) }}
+	{{ $alt := .alt }}
 
-<!-- Range through all valid extensions. -->
-{{ range $ext := slice ".ico" ".jpg" ".jpeg" ".png" }}
+	{{ with .formats }}
+		{{ if ne 1 (len .) }}
+			{{ errorf "logo was compressed, got %d formats" (len .) }}
+		{{ end }}
 
-	<!-- Range through all valid names. -->
-	{{ range $name := slice "icon" "favicon" }}
-
-		<!-- See if we can get the image. -->
-		{{ $path := print $name $ext }}
-
-		{{ with $icon := partial "img/get" (dict
-			"Page" $home
-			"Path" $path
-			"IgnoreErrors" true
-			) }}
-
-			<!-- Add to slice. -->
-			{{ $icons = $icons | append $icon }}
+		{{ with index . 0 }}
+			{{ $logo := . }}
 
 			<!--
 				Range through all possible dimensions.
@@ -38,14 +29,13 @@
 				{{ $h := index $dimSplit 0 }}
 				{{ $w := index $dimSplit 1 }}
 
-				{{ $small := partial "img/get" (dict
-					"Page" $.Page
-					"Path" $path
+				{{ $small := partial "img/compress" (dict
+					"Image" $logo
 					"Width" $w
 					"Height" $h
-					) }}
-
-				{{ $small = $small | resources.Copy (print $name "_" $dim $ext) }}
+					"Format" $logo.MediaType.SubType
+					"Name" (printf "%s_%s.%s" (urlize $alt) $dim $logo.MediaType.SubType)
+				) }}
 
 				{{ $icons = $icons | append $small }}
 

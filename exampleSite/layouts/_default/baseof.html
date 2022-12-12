@@ -20,6 +20,7 @@
 	{{ errorf "No logo found!" }}
 {{ end }}
 
+{{ partialCached "head/icons" . site }}
 
 <header>
   {{ if not (gt (len .Site.Menus) 1) }}

@@ -2,6 +2,11 @@
 	This partial returns the website logos.
 --->
 
+{{ $skipCompression := false }}
+{{ if eq (printf "%T" .) "map[string]interface {}" }}
+	{{ $skipCompression = .SkipCompression }}
+{{ end }}
+
 {{ $media := slice }}
 {{ with site.Params.logo }}
 	{{ $media = $media | append . }}
@@ -15,7 +20,8 @@
 	{{ with partial "img/get" (dict
 		"Path" .
 		"Name" $name
-		"Page" $.Site.Home
+		"Page" site.Home
+		"SkipCompression" $skipCompression
 		) }}
 
 		{{ $logos = $logos | append (dict
