@@ -34,7 +34,7 @@
 					"Width" $w
 					"Height" $h
 					"Format" $logo.MediaType.SubType
-					"Name" (printf "%s_%s.%s" (urlize $alt) $dim $logo.MediaType.SubType)
+					"Name" (printf "%s-%s.%s" (urlize $alt) $dim $logo.MediaType.SubType)
 				) }}
 
 				{{ $icons = $icons | append $small }}
