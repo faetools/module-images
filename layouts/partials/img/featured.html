@@ -42,20 +42,23 @@
 			{{ $images.Set "facebook" . }}
 			{{ $images.Set "twitter" . }}
 		{{ else }}
+			{{ $ext := path.Ext $imgName }}
+			{{ $imgName = $imgName | strings.TrimSuffix $ext }}
+
 			{{ $images.Set "default" (partial "img/compress" (dict
 				"Image" .
 				"Format" .MediaType.SubType
-				"Name" (print $.RelPermalink $imgName)
+				"Name" (print $.RelPermalink $imgName "-df" $ext)
 			)) }}
 			{{ $images.Set "facebook" (partial "img/compress" (dict
 				"Image" (.Fill "1200x630 Center")
 				"Format" .MediaType.SubType
-				"Name" (print $.RelPermalink "fb-" $imgName)
+				"Name" (print $.RelPermalink $imgName "-fb" $ext)
 			)) }}
 			{{ $images.Set "twitter" (partial "img/compress" (dict
 				"Image" (.Fill "1024x512 Center")
 				"Format" .MediaType.SubType
-				"Name" (print $.RelPermalink "tw-" $imgName)
+				"Name" (print $.RelPermalink $imgName "-tw" $ext)
 			)) }}
 		{{ end }}
 	{{ end }}{{ else}}

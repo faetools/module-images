@@ -22,6 +22,10 @@
 
 {{ partialCached "head/icons" . site }}
 
+{{ with partialCached "img/featured" . . }}
+	<meta property="featured" content="{{ .default.Permalink }}">
+{{ end }}
+
 <header>
   {{ if not (gt (len .Site.Menus) 1) }}
     <a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>
