@@ -15,10 +15,17 @@ Here is the image with a class:
 	title="my title"
 >}}
 
-Here is the image with custom dimensions (but no stretching):
+Here is the image with custom width:
+
+{{< img
+	src="global-employee-engagement-has-remained-stable-but-low-since-the-pandemic.png"
+	width=190
+>}}
+
+Here is the image with custom dimensions and stretched accordingly:
 
 {{< img
 	src="global-employee-engagement-has-remained-stable-but-low-since-the-pandemic.png"
 	width=150
-	height=800
+	height=400
 >}}

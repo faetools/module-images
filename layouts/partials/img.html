@@ -13,7 +13,7 @@
 
 	{{ if ne "svg" $img.MediaType.SubType }}
 		{{ $width = $width | default $img.Width }}
-		{{ $height = $width | default $img.Height }}
+		{{ $height = $height | default $img.Height }}
 	{{ end }}
 
 	{{/* Suggest other sources that may be more efficient. */}}
