@@ -5,7 +5,7 @@
 	"Height" .Height
 ) }}
 
-<picture>
+<picture {{ with .Class }} class="{{ . }}"{{ end }}>
 	{{ $img := index $imgs 0 }}
 
 	{{ $width := .Width }}
@@ -25,7 +25,6 @@
 	{{ $alt := .Text | default (.Destination | replaceRE `\.[^\.]+$` "" | humanize) }}
 
 	<img
-		{{ with .Class }} class="{{ . }}"{{ end }}
 		src="{{ $img.RelPermalink | safeURL }}"
 		{{ with .Title}} title="{{ . }}"{{ end }}
 		{{ with $alt }} alt="{{ . }}"{{ end }}
