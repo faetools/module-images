@@ -1,27 +1,9 @@
-{{ $imgs := partial "img/get" (dict "Path" .Destination "Page" .Page.Page) }}
-
-<picture>
-	{{ $img := index $imgs 0 }}
-
-	{{/* Suggest other sources that may be more efficient. */}}
-	{{ range $i, $src := $imgs }}{{ if ne $i 0 }}
-  		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
-	{{ end }}{{ end }}
-
-	{{/* Generate alt text out of the file name. TODO partial "img/alt" */}}
-	{{ $alt := .Text | default (.Destination | replaceRE `\.[^\.]+$` "" | humanize) }}
-
-	{{/* TODO write custom css instead of using class from another module */}}
-	<img
-		src="{{ $img.RelPermalink | safeURL }}"
-		{{ with .Title}} title="{{ . }}"{{ end }}
-		{{ with $alt }} alt="{{ . }}"{{ end }}
-		class="center"
-		loading="lazy"
-		decoding="async"
-		{{ if ne "svg" $img.MediaType.SubType }}
-			width="{{ $img.Width }}"
-			height="{{ $img.Height }}"
-		{{ end }}
-	>
-</picture>
+{{ partial "img" (dict
+	"Page" .Page.Page
+	"Title" .Title
+	"Text" .Text
+	"PlainText" .PlainText
+	"Destination" .Destination
+	"IsBlock" .IsBlock
+	"Ordinal" .Ordinal
+) }}
