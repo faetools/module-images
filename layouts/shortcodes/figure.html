@@ -1,5 +1,8 @@
 <!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html) -->
-<figure{{- with .Get "class" -}} class="{{- . -}}"{{- end -}}>
+<figure
+	{{- with .Get "id" -}} id="{{ . }}"{{ end -}}
+	{{- with .Get "class" -}} class="{{ . }}"{{ end -}}
+	>
 	{{- $alt := .Get "alt" |
 		default (.Get "caption" | markdownify | plainify) |
 		default (.Get "title") -}}
