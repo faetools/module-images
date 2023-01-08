@@ -39,7 +39,9 @@
 	{{- end -}}
 
     {{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
-        <figcaption>
+        <figcaption
+			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}
+			>
 			{{- $caption := "" -}}
 
 			{{/* Start with the title in markdown format */}}
