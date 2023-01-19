@@ -6,31 +6,45 @@
 
 <!-- OPTIONS -->
 
+{{ $format := .Format | default "webp" }}
+
 <!-- We want our image to be at most 200kb. -->
 {{ $max_file_size := 200000 }}
 
-<!-- We want the image to have maximally 1500 width and 900 height. -->
 {{/*
 	TODO
 	- custom settings via config
 	- custom setting for location e.g. in an article vs. featured image
 */}}
-{{ $max_width  := .Width | default 700 }}<!-- Instead of 1500 just because we don't want it that big. -->
-{{ $max_height := .Height | default 500 }}<!-- Instead of 900 just because we don't want it that big. -->
-{{ $format := .Format | default "webp" }}
+<!-- We want the image to have maximally 1500 width and 900 height. -->
+{{ $max_width := 700 }}<!-- Instead of 1500 just because we don't want it that big. -->
+{{ $max_height := 500 }}}<!-- Instead of 900 just because we don't want it that big. -->
 
 <!-- PROGRAM -->
 
- <!-- For some reason, $original.Fit stumps Netlify so we have to calculate the new dimensions ourselves (by first getting the ratio by which we have to decrease the image size). -->
- {{ $ratio_w := div $original.Width (float $max_width) }}
- {{ $ratio_h := div $original.Height (float $max_height) }}
- {{ if gt $ratio_h $ratio_w }}
-     {{ $ratio_w = $ratio_h }}
- {{ end }}
- {{ if lt $ratio_w 1.0 }}
-     {{ $ratio_w = 1.0 }}
- {{ end }}
- {{ $new_dim := slice (math.Round (div $original.Width $ratio_w)) (math.Round (div $original.Height $ratio_w)) }}
+{{/* Calculate width and height */}}
+{{ $width  := .Width  | default $max_width  | int }}
+{{ $height := .Height | default $max_height | int }}
+
+{{ if and (not .Width) (not .Height) }}
+	{{/* Get the maximum ratio by which to shrink the image. */}}
+	{{ $ratio := math.Min
+		(div $original.Width (float $max_width))
+		(div $original.Height (float $max_height))
+	}}
+
+	{{/* Determine the new dimensions according to the maximum shrink ratio */}}
+	{{ $width = div $original.Width $ratio | math.Round | int }}
+	{{ $height = div $original.Height $ratio | math.Round | int }}
+{{ else if and .Width .Height }}
+	{{/* Respect the user's input */}}
+{{ else if .Width }}
+	{{/* Calculate the height according to the width */}}
+	{{ $height = div (mul $original.Height $width) $original.Width | math.Round | int }}
+{{ else if .Height }}
+	{{/* Calculate the width according to the height */}}
+	{{ $width = div (mul $original.Width $height) $original.Height | math.Round | int }}
+{{ end }}
 
 <!--
     Define boundaries on the quality we choose.
@@ -65,8 +79,8 @@
         {{ end }}
 
         <!-- Generate a new image with selected quality and convert to a different format. -->
-        {{ $options := printf "%s q%d %s" (delimit $new_dim "x") $quality $format }}
-        {{ $new_image := $original.Resize $options }}
+		{{ $options := printf "%dx%d q%d Smart %s" $width $height $quality $format }}
+        {{ $new_image := $original.Fill $options }}
 
         <!-- Check the size of the new image. This line is a bit of a hack, but it seems we have no choice, see: https://discourse.gohugo.io/t/get-processed-image-file-size/13817/4 -->
         {{ $sizeInBytes := len $new_image.Content }}

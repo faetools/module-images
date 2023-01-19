@@ -22,7 +22,7 @@ Here is the image with custom width:
 	width=190
 >}}
 
-Here is the image with custom dimensions and stretched accordingly:
+Here is the image with custom dimensions and filled (cropped) accordingly:
 
 {{< img
 	src="global-employee-engagement-has-remained-stable-but-low-since-the-pandemic.png"
