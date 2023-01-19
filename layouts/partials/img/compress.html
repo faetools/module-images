@@ -27,10 +27,14 @@
 {{ $height := .Height | default $max_height | int }}
 
 {{ if and (not .Width) (not .Height) }}
-	{{/* Get the maximum ratio by which to shrink the image. */}}
-	{{ $ratio := math.Min
+	{{/*
+		Get the maximum ratio by which to shrink the image.
+		Do not expand the image.
+	*/}}
+	{{ $ratio := math.Max (math.Min
 		(div $original.Width (float $max_width))
-		(div $original.Height (float $max_height))
+		(div $original.Height (float $max_height)))
+		1.0
 	}}
 
 	{{/* Determine the new dimensions according to the maximum shrink ratio */}}
