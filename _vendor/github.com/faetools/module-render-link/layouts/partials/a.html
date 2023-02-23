@@ -1,3 +1,9 @@
+{{ if not .Destination }}
+	{{ warnf "%s has a link without destination (text: %q)" .Page .Text }}
+{{ else if not .Text }}
+	{{ warnf "%s has a link without text (destination: %q)" .Page .Destination }}
+{{ end }}
+
 {{- $title := .Title -}}
 {{- $dest := index (split .Destination "#") 0 -}}
 {{- $anchor := index (split .Destination "#") 1 -}}
@@ -28,13 +34,14 @@
 {{- /* don't link if it's internal but we can't find it */ -}}
 {{- if not (or $external $page) -}}
 	{{- $doNotLink = true -}}
+	{{- warnf "internal link %q was not found and will not be rendered" $.Destination -}}
 {{- end -}}
 
 {{- if $external }}{{ with site.Data.links -}}
 	{{- with index . $.Destination }}{{ with .data -}}
 		{{- if .doNotLink -}}
 			{{- $doNotLink = true -}}
-			{{- warnf "link %s seems broken, will not be linked to" $.Destination -}}
+			{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
 		{{- end -}}
 
 		{{- /* set the title according to the web page itself */ -}}
@@ -43,8 +50,7 @@
 		{{- /* was redirected, send people to the right link. */ -}}
 		{{- with .location }}{{ $dest = . }}{{ end -}}
 	{{- end }}{{ else }}{{ if not $page -}}
-		{{- $doNotLink = true -}}
-		{{- warnf "external link %q does not appear in the link data and will not be rendered" $.Destination -}}
+		{{- warnf "external link %q does not appear in the link data" $.Destination -}}
 	{{- end }}{{ end -}}
 {{- end }}{{ end -}}
 
@@ -96,7 +102,12 @@
 
 		{{- with $target }} target="{{ . }}"{{ end -}}
 		{{- with $rel }} rel="{{ . }}"{{ end -}}
+		{{- with .Download }}
+			{{- if or (eq . "true") (eq . true) }} download
+			{{- else }} download="{{ . }}"
+			{{- end -}}
+		{{- end -}}
 
 	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
-	>{{ replace .Text "\n" "<br>" | safeHTML }}</a>
+	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}</a>
 {{- end -}}
