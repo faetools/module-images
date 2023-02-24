@@ -27,6 +27,11 @@
 		-->
 		{{ $types := slice $img.MediaType.SubType "webp" | uniq }}
 
+		{{/* Don't provide other media types for gifs. */}}
+		{{- if eq "gif" $img.MediaType.SubType -}}
+			{{ $types = slice $img.MediaType.SubType }
+		{{- end -}}
+
 		{{ range $types }}
 			{{ $name := $.Name }}
 			{{ if $name }}
