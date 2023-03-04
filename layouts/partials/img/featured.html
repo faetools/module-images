@@ -38,6 +38,7 @@
 		)}}
 
 		{{ if eq .MediaType.SubType "svg" }}
+			{{ $images.Set "original" . }}
 			{{ $images.Set "default" . }}
 			{{ $images.Set "facebook" . }}
 			{{ $images.Set "twitter" . }}
@@ -45,6 +46,7 @@
 			{{ $ext := path.Ext $imgName }}
 			{{ $imgName = $imgName | strings.TrimSuffix $ext }}
 
+			{{ $images.Set "original" . }}
 			{{ $images.Set "default" (partial "img/compress" (dict
 				"Image" .
 				"Format" .MediaType.SubType
