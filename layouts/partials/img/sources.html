@@ -68,7 +68,7 @@
 		{{ with partial "img/compress-cached" (merge $params (dict "Format" .)) }}
 			{{ $imgs = $imgs | append . }}
 		{{ else }}
-			{{ errorf "img/sources: could not compress image %q to %q" $img $tp }}
+			{{ errorf "img/sources: could not compress image %q to %q" $img . }}
 		{{ end }}
 	{{ end }}
 {{ end }}
