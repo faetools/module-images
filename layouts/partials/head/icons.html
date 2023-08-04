@@ -4,9 +4,10 @@
 {{ with partialCached "img/icons" site site }}
 	{{ range . }}
 		{{ $dim := "" }}
-		{{ if ne "svg" .MediaType.SubType }}
-			{{ $dim = print .Height "x" .Width }}
+		{{ with partial "img/dim" . }}
+			{{ $dim = .String }}
 		{{ end }}
+
 		<link
 			rel="icon" type="{{ print .MediaType }}"
 			href="{{ .RelPermalink }}"
