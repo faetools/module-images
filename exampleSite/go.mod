@@ -1,6 +1,6 @@
 module github.com/faetools/module-images/exampleSite
 
-go 1.21.0
+go 1.21.1
 
 replace github.com/faetools/module-images => ../
 
