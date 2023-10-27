@@ -1,8 +1,8 @@
 module github.com/faetools/module-images
 
-go 1.21.1
+go 1.21.3
 
 require (
-	github.com/faetools/module-render-link v0.0.0-20230929213508-f4f7fa379c52 // indirect
-	github.com/faetools/module-util v0.0.0-20230929213210-25e9e4d6b347 // indirect
+	github.com/faetools/module-render-link v0.0.0-20231027155300-f559396d721a // indirect
+	github.com/faetools/module-util v0.0.0-20231027154901-5f19a23adb6a // indirect
 )
