@@ -5,9 +5,11 @@ github.com/faetools/module-render-link v0.0.0-20230811150333-f6ffd589b284/go.mod
 github.com/faetools/module-render-link v0.0.0-20230816214022-514a3ffd3494/go.mod h1:rjhW7rMCrWKVKSqud1FSpdJhB/BBzdmmkLTpk0imkSM=
 github.com/faetools/module-render-link v0.0.0-20230929213508-f4f7fa379c52/go.mod h1:R56WUJNfBOCKZPdSJTQMvKw+L5gd68UDHq3+ml8vjis=
 github.com/faetools/module-render-link v0.0.0-20231027155300-f559396d721a/go.mod h1:LTPyiW8k5D8eI7RWRMuDEMEXwMPWa06uj5lVKEMmhyY=
+github.com/faetools/module-render-link v0.0.0-20231031001629-c95c8f945fca/go.mod h1:R56WUJNfBOCKZPdSJTQMvKw+L5gd68UDHq3+ml8vjis=
 github.com/faetools/module-util v0.0.0-20230721102138-264889c20f76/go.mod h1:6V0H30fHTlRUCrL3GmGlUG9Yzr9d8XAtRZ1c97gpXqw=
 github.com/faetools/module-util v0.0.0-20230721110704-4da611108738/go.mod h1:6V0H30fHTlRUCrL3GmGlUG9Yzr9d8XAtRZ1c97gpXqw=
 github.com/faetools/module-util v0.0.0-20230806160718-7693eaf34bf3/go.mod h1:6V0H30fHTlRUCrL3GmGlUG9Yzr9d8XAtRZ1c97gpXqw=
 github.com/faetools/module-util v0.0.0-20230816213733-09189758c722/go.mod h1:QrCHiH+wnDhCH3HR/7nbolWAFvx2E2ZFolIGvdwe47Y=
 github.com/faetools/module-util v0.0.0-20230929213210-25e9e4d6b347/go.mod h1:ggpeZrP6UZYnNnRj0IAfPUG4d/nJECr3W2CDFsxS0S0=
 github.com/faetools/module-util v0.0.0-20231027154901-5f19a23adb6a/go.mod h1:o4AoVoY0yVIerB9MHbpPUOcSBiRLeIzcl+vO6S7+dcE=
+github.com/faetools/module-util v0.0.0-20231031001123-ab2092403d5e/go.mod h1:ggpeZrP6UZYnNnRj0IAfPUG4d/nJECr3W2CDFsxS0S0=
