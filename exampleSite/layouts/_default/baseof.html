@@ -1,44 +1,46 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default "en" }}">
-<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-<meta charset="utf-8">
-{{- if or .Description .Site.Params.description }}
-<meta name="description" content="{{ .Description | default .Site.Params.description }}">
-{{- end }}
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+	<meta charset="utf-8">
+	{{- if or .Description .Site.Params.description }}
+		<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+	{{- end }}
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{{ $featured := partialCached "img/featured" . . -}}
-{{ with $featured }}{{ with .facebook }}
-	<meta property="og:image" content="{{ .Permalink }}">
-	<meta property="og:image:alt" content="{{ $featured.alt }}">
-{{ end }}{{ end }}
+	{{ $featured := partialCached "img/featured" . . -}}
+	{{ with $featured }}
+		{{- with .facebook }}
+			<meta property="og:image" content="{{ .Permalink }}">
+			<meta property="og:image:alt" content="{{ $featured.alt }}">
+		{{ end }}
+	{{- end }}
 
-{{ with partialCached "img/logo" .  }}
-	<meta property="logo" content="{{ .RelPermalink }}">
-	<meta property="logo:alt" content="{{ partial "img/alt" . }}">
-{{ else }}
-	{{ errorf "No logo found!" }}
-{{ end }}
+	{{ with partialCached "img/logo" . }}
+		<meta property="logo" content="{{ .RelPermalink }}">
+		<meta property="logo:alt" content="{{ partial "img/alt" . }}">
+	{{ else }}
+		{{ errorf "No logo found!" }}
+	{{ end }}
 
-{{ partialCached "head/icons" . site }}
+	{{ partialCached "head/icons" . site }}
 
-{{ with partialCached "img/featured" . . }}
-	<meta property="featured" content="{{ .default.Permalink }}">
-{{ end }}
+	{{ with partialCached "img/featured" . . }}
+		<meta property="featured" content="{{ .default.Permalink }}">
+	{{ end }}
 
-<header>
-  {{ if not (gt (len .Site.Menus) 1) }}
-    <a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>
-  {{ end }}
-  {{ range $menu, $items := .Site.Menus }}
-    <nav>
-    {{ range $items }}
-      <a href="{{ .URL }}">{{ .Name }}</a>
-    {{ end }}
-    </nav>
-  {{ end }}
-</header>
+	<header>
+		{{ if not (gt (len .Site.Menus) 1) }}
+			<a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>
+		{{ end }}
+		{{ range $menu, $items := .Site.Menus }}
+			<nav>
+				{{ range $items }}
+					<a href="{{ .URL }}">{{ .Name }}</a>
+				{{ end }}
+			</nav>
+		{{ end }}
+	</header>
 
-{{- block "main" . }}{{- end }}
+	{{- block "main" . }}{{- end }}
 
 </html>
