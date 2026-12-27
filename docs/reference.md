@@ -300,8 +300,9 @@ Defined in [`layouts/partials/img/sources.html`](../layouts/partials/img/sources
 figure renders the image src, as img/render finds it on the page and renders
 it, in a figure with id and class, linked to link, with target and rel,
 where given. Its caption holds title, as a heading, then caption, as
-Markdown, linked to captionlink, and attr, the attribution, as Markdown,
-linked to attrlink. Its alt text is alt, else caption as plain text, else
+Markdown, linked to captionlink, then attr, the attribution, and license,
+the licence, in brackets after it, each as Markdown and linked to attrlink
+and licenselink. Its alt text is alt, else caption as plain text, else
 title.
 
 | Parameter | Type |
@@ -315,6 +316,8 @@ title.
 | `captionlink` | `string`, optional |
 | `attr` | `string`, optional |
 | `attrlink` | `string`, optional |
+| `license` | `string`, optional |
+| `licenselink` | `string`, optional |
 | `link` | `string`, optional |
 | `target` | `string`, optional |
 | `rel` | `string`, optional |
