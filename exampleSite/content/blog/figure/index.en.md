@@ -30,3 +30,18 @@ spanning multiple lines`
 	alt="this is some alt text"
 	title="my title"
 >}}
+
+{{< figure
+	src="global-employee-engagement-has-remained-stable-but-low-since-the-pandemic.png"
+	caption="my caption"
+	attr="my attribution"
+	attrlink="https://www.google.de"
+	license="CC BY 4.0"
+	licenselink="https://creativecommons.org/licenses/by/4.0/"
+>}}
+
+{{< figure
+	src="global-employee-engagement-has-remained-stable-but-low-since-the-pandemic.png"
+	caption="my caption"
+	license="public domain"
+>}}
