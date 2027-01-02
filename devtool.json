@@ -1,12 +1,12 @@
 {
 	"description": "Hugo module that compresses a site's images, offers them in WebP, and makes its icons and social media previews.",
 	"coverage": 94.7,
-	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
+	"devtoolVersion": "v0.0.0-20270102114313-6556e4ca7b41",
 	"kind": "hugo",
 	"reviewed": "2026-12-30T19:06:55Z",
 	"tools": {
 		"gotmplfmt": "v0.5.0",
-		"hugo": "v0.173.2",
+		"hugo": "v0.174.0",
 		"sass": "v2.3.0",
 		"sass-migrator": "v2.7.0"
 	}
