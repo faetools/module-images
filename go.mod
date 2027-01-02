@@ -1,6 +1,6 @@
 module github.com/faetools/module-images
 
-go 1.23.2
+go 1.27
 
 require (
 	github.com/faetools/module-helpers v0.0.0-20261230185943-ccd764f16c3e // indirect
